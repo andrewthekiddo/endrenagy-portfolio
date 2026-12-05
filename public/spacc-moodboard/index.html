@@ -25,13 +25,16 @@
 <script>
 (function () {
   var BASE = "/spacc-moodboard/";
-  // slide-16 removed on request
-  var SLIDES = [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,17,18,19,20,21];
+  var SLIDES = [];
+  for (var k = 1; k <= 24; k++) SLIDES.push(k);
   // video placement on the slide, in % of slide width/height (x, y, w, h)
   var VIDEOS = {
     2:  [{ src: "motion-01.mp4", box: [14.323, 21.759, 71.458, 71.481] }],
     3:  [{ src: "motion-02.mp4", box: [14.323, 21.759, 71.458, 71.481] }],
-    14: [{ src: "limo.mp4",      box: [12.760, 6.759, 74.583, 74.630] }]
+    4:  [{ src: "motion-02.mp4", box: [14.323, 21.759, 71.458, 71.481] }],
+    16: [{ src: "limo.mp4",      box: [12.760, 6.759, 74.583, 74.630] }],
+    17: [{ src: "limo-2.mp4",    box: [12.760, 6.759, 74.583, 74.630] }],
+    18: [{ src: "club-2.mp4",    box: [12.760, 6.759, 74.583, 74.630] }]
   };
 
   var deck = document.getElementById("deck");
