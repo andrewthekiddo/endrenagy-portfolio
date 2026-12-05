@@ -25,13 +25,12 @@
 <script>
 (function () {
   var BASE = "/spacc-moodboard/";
-  // order on the page (exported slide numbers): CHARACTERS (7) after Robert Valley (5); limo exterior (21) at position 15
-  var SLIDES = [1,2,3,4,5,7,6,8,9,10,11,12,13,14,21,15,16,17,18,19,20,22,23,24];
+  // order on the page (exported slide numbers): 4 dropped (duplicate of 3); CHARACTERS (7) after Robert Valley (5); limo exterior (21) at position 15
+  var SLIDES = [1,2,3,5,7,6,8,9,10,11,12,13,14,21,15,16,17,18,19,20,22,23,24];
   // video placement on the slide, in % of slide width/height (x, y, w, h)
   var VIDEOS = {
     2:  [{ src: "motion-01.mp4", box: [14.323, 21.759, 71.458, 71.481] }],
     3:  [{ src: "motion-02.mp4", box: [14.323, 21.759, 71.458, 71.481] }],
-    4:  [{ src: "motion-02.mp4", box: [14.323, 21.759, 71.458, 71.481] }],
     16: [{ src: "limo.mp4",      box: [12.760, 6.759, 74.583, 74.630] }],
     17: [{ src: "limo-2.mp4",    box: [12.760, 6.759, 74.583, 74.630] }],
     18: [{ src: "club-2.mp4",    box: [12.760, 6.759, 74.583, 74.630] }]
