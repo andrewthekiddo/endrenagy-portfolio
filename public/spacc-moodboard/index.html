@@ -25,7 +25,8 @@
 <script>
 (function () {
   var BASE = "/spacc-moodboard/";
-  var COUNT = 21;
+  // slide-16 removed on request
+  var SLIDES = [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,17,18,19,20,21];
   // video placement on the slide, in % of slide width/height (x, y, w, h)
   var VIDEOS = {
     2:  [{ src: "motion-01.mp4", box: [14.323, 21.759, 71.458, 71.481] }],
@@ -36,26 +37,27 @@
   var deck = document.getElementById("deck");
   var vids = [];
 
-  for (var i = 1; i <= COUNT; i++) {
+  SLIDES.forEach(function (i, idx) {
     var n = (i < 10 ? "0" : "") + i;
     var s = document.createElement("section");
     s.className = "slide";
 
     var img = document.createElement("img");
     img.src = BASE + "slide-" + n + ".webp";
-    img.alt = "Slide " + i;
+    img.alt = "Slide " + (idx + 1);
     img.decoding = "async";
-    if (i > 2) img.loading = "lazy"; else img.fetchPriority = "high";
+    if (idx > 1) img.loading = "lazy"; else img.fetchPriority = "high";
     img.width = 1920; img.height = 1080;
     s.appendChild(img);
 
     (VIDEOS[i] || []).forEach(function (v) {
       var el = document.createElement("video");
       el.muted = true; el.defaultMuted = true; el.loop = true;
-      el.playsInline = true; el.preload = "none";
+      el.playsInline = true; el.autoplay = true; el.preload = "auto";
       el.setAttribute("muted", ""); el.setAttribute("playsinline", "");
       el.setAttribute("webkit-playsinline", ""); el.disablePictureInPicture = true;
-      el.dataset.src = BASE + v.src;
+      el.setAttribute("autoplay", "");
+      el.src = BASE + v.src;
       el.style.left = v.box[0] + "%"; el.style.top = v.box[1] + "%";
       el.style.width = v.box[2] + "%"; el.style.height = v.box[3] + "%";
       el.addEventListener("playing", function () { this.classList.add("on"); });
@@ -64,30 +66,22 @@
     });
 
     deck.appendChild(s);
-  }
+  });
 
+  // videos play continuously from page load, never paused on scroll
   function play(el) {
-    if (!el.src) { el.src = el.dataset.src; el.load(); }
     var p = el.play();
     if (p && p.catch) p.catch(function () {});
   }
-
-  if ("IntersectionObserver" in window) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (e.isIntersecting) play(e.target); else e.target.pause();
-      });
-    }, { rootMargin: "150px 0px", threshold: 0.15 });
-    vids.forEach(function (v) { io.observe(v); });
-  } else {
-    vids.forEach(play);
-  }
+  vids.forEach(play);
+  document.addEventListener("visibilitychange", function () {
+    if (!document.hidden) vids.forEach(play);
+  });
 
   // iOS low-power mode can block autoplay: start on first touch
   document.addEventListener("touchstart", function once() {
     vids.forEach(function (v) {
-      var r = v.getBoundingClientRect();
-      if (r.bottom > 0 && r.top < innerHeight) play(v);
+      play(v);
     });
     document.removeEventListener("touchstart", once);
   }, { passive: true });
